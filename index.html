@@ -73,6 +73,8 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    section[id], div[id] { scroll-margin-top: 84px; }
+
     .font-editorial { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.02em; }
     .font-mono-tech { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
@@ -105,6 +107,10 @@
       box-shadow: inset 0 0 0 1px #059669;
     }
 
+    .hdr-mode-btn[aria-pressed="true"] {
+      box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.45);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .origin-pulse, .bento-card { animation: none !important; transition: none !important; }
@@ -114,9 +120,9 @@
 
 <body>
   <!-- Header -->
-  <header class="sticky top-0 z-40 border-b border-slate-300/70 bg-[#F8F9FA]/90 backdrop-blur-md">
+  <header id="site-header" class="sticky top-0 z-40 border-b border-slate-300/70 bg-[#F8F9FA]/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5">
-      <a href="#topo" class="flex items-center gap-3 no-underline text-slate-900">
+      <a href="#topo" data-scroll-target="topo" class="flex items-center gap-3 no-underline text-slate-900">
         <span class="h-2 w-2 rounded-full bg-[#059669]"></span>
         <span class="text-sm font-bold tracking-[0.24em] uppercase">SYNAPTICA</span>
         <span class="hidden sm:inline-block border-l border-slate-300 pl-3 font-mono-tech text-xs text-slate-600">
@@ -125,15 +131,15 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.14em] text-slate-600">
-        <a href="#blueprint" class="hover:text-slate-950">Blueprint</a>
-        <a href="#simulador-briefing" class="hover:text-slate-950">Triagem IA</a>
-        <a href="#bento-autoridade" class="hover:text-slate-950">GEO/AEO/AIO</a>
-        <a href="#briefing-agenda" class="hover:text-slate-950">Agenda</a>
+        <a href="#blueprint" data-scroll-target="blueprint" class="hover:text-slate-950">Blueprint</a>
+        <a href="#simulador-briefing" data-scroll-target="simulador-briefing" class="hover:text-slate-950">Triagem IA</a>
+        <a href="#bento-autoridade" data-scroll-target="bento-autoridade" class="hover:text-slate-950">GEO/AEO/AIO</a>
+        <a href="#briefing-agenda" data-scroll-target="briefing-agenda" class="hover:text-slate-950">Agenda</a>
       </nav>
 
       <div class="flex items-center gap-2">
-        <button type="button" onclick="setMode('comprar', true)" class="rounded-md bg-[#059669] px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-white">Comprar</button>
-        <button type="button" onclick="setMode('alugar', true)" class="rounded-md border border-slate-400 bg-white px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-800">Alugar</button>
+        <button type="button" data-hdr-mode="comprar" aria-pressed="true" onclick="setMode('comprar', true)" class="hdr-mode-btn rounded-md bg-[#059669] px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-white">Comprar</button>
+        <button type="button" data-hdr-mode="alugar" aria-pressed="false" onclick="setMode('alugar', true)" class="hdr-mode-btn rounded-md border border-slate-400 bg-white px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-800">Alugar</button>
       </div>
     </div>
   </header>
@@ -336,7 +342,7 @@
             </button>
           </div>
 
-          <div class="lg:col-span-5 cad-line rounded-xl bg-[#F8F9FA] p-5 font-mono-tech text-xs space-y-1.5 text-slate-700">
+          <div class="lg:col-span-5 cad-line rounded-xl bg-[#F8F9FA] p-5 font-mono-tech text-xs space-y-2 text-slate-700 whitespace-pre-wrap break-words">
             <div class="font-bold text-slate-950 uppercase">Telemetria Ativa</div>
             <div>Modelo: <span id="tel-mode">Comprar Infraestrutura</span></div>
             <div>Frente: <span id="tel-arch">Residencial Alto Padrão</span></div>
@@ -373,18 +379,31 @@
       let simIdx = 0;
       const sessionRef = 'SYN-' + Math.floor(1000 + Math.random() * 9000);
 
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const header = document.getElementById('site-header');
+        const offset = (header ? header.getBoundingClientRect().height : 72) + 14;
+        const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+      }
+
       function getOrigin() {
         const p = new URLSearchParams(window.location.search);
         const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid', 'pos'];
         const found = keys.map((k) => p.get(k) ? `${k}:${p.get(k)}` : '').filter(Boolean);
-        return found.length ? found.join(' | ') : 'direto';
+        return found.length ? found.join(' · ') : 'direto';
       }
 
       window.setMode = function (nextMode, shouldScroll) {
         mode = nextMode === 'alugar' ? 'alugar' : 'comprar';
+        document.querySelectorAll('[data-hdr-mode]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.hdrMode === mode));
+        });
         updateSummary();
         if (shouldScroll) {
-          document.getElementById('briefing-agenda')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          scrollToSection('briefing-agenda');
         }
       };
 
@@ -434,6 +453,15 @@
         const msg = document.getElementById('arq-dossie').value;
         window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       };
+
+      document.querySelectorAll('[data-scroll-target]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const targetId = link.getAttribute('data-scroll-target');
+          if (!targetId) return;
+          e.preventDefault();
+          scrollToSection(targetId);
+        });
+      });
 
       window.addEventListener('scroll', () => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
