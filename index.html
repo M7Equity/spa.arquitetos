@@ -42,7 +42,7 @@
             "name": "Como funciona a triagem de briefing para escritórios de arquitetura?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "O agente coleta metragem estimada, localização do terreno ou imóvel, prazo desejado e faixa de investimento no WhatsApp antes de gerar o resumo do briefing e sugerir horário na agenda."
+              "text": "O agente coleta metragem estimada, localização do terreno ou imóvel, prazo desejado e faixa de investimento no WhatsApp antes de gerar o resumo do briefing e alinhar o atendimento direto com o agente."
             }
           }
         ]
@@ -149,7 +149,7 @@
         <a href="#blueprint" data-scroll-target="blueprint" class="hover:text-slate-950">Blueprint</a>
         <a href="#simulador-briefing" data-scroll-target="simulador-briefing" class="hover:text-slate-950">Triagem IA</a>
         <a href="#bento-autoridade" data-scroll-target="bento-autoridade" class="hover:text-slate-950">GEO/AEO/AIO</a>
-        <a href="#briefing-agenda" data-scroll-target="briefing-agenda" class="hover:text-slate-950">Agenda</a>
+        <a href="#briefing-acao" data-scroll-target="briefing-acao" class="hover:text-slate-950">Ativação</a>
       </nav>
 
       <div class="flex flex-wrap items-center gap-1.5">
@@ -198,7 +198,7 @@
             <div class="cad-line rounded-xl bg-white/85 p-5">
               <div class="font-mono-tech text-xs uppercase tracking-wider text-slate-500">BRIEFINGS</div>
               <div class="mt-1 font-mono-tech text-2xl font-semibold text-slate-950">100%</div>
-              <div class="mt-1 text-xs text-slate-600">Estruturados pré-reunião</div>
+              <div class="mt-1 text-xs text-slate-600">Estruturados com o agente</div>
             </div>
             <div class="cad-line rounded-xl bg-white/85 p-5">
               <div class="font-mono-tech text-xs uppercase tracking-wider text-slate-500">ORIGEM</div>
@@ -226,7 +226,6 @@
         </div>
 
         <div class="cad-line-dark rounded-2xl bg-slate-950/80 p-3 sm:p-8">
-          <!-- MOBILE: Fluxo vertical expandido e legível -->
           <div class="md:hidden space-y-2.5">
             <div class="grid grid-cols-1 gap-2">
               <div class="rounded-xl border border-[#3B82F6]/70 bg-[#0F172A] px-4 py-3">
@@ -251,11 +250,10 @@
 
             <div class="rounded-xl border border-[#059669] bg-[#064E3B] px-4 py-3.5 text-center">
               <div class="font-mono-tech text-xs font-bold tracking-wider text-emerald-50">NÚCLEO WHATSAPP · TRIAGEM IA</div>
-              <div class="font-mono-tech text-[11px] text-emerald-200 mt-0.5">Briefing Estruturado → Agenda Qualificada</div>
+              <div class="font-mono-tech text-[11px] text-emerald-200 mt-0.5">Briefing Estruturado → Encaminhamento ao Agente</div>
             </div>
           </div>
 
-          <!-- DESKTOP: SVG horizontal expandido -->
           <div class="hidden md:block">
             <svg id="blueprint-svg" viewBox="0 0 960 250" class="h-auto w-full" fill="none" aria-label="Blueprint Omnichannel de Arquitetura">
               <path class="data-beam" d="M250 46 C395 46, 405 125, 540 125" stroke="#3B82F6" stroke-width="2.4" />
@@ -277,7 +275,7 @@
 
               <rect x="685" y="76" width="263" height="98" rx="14" fill="#064E3B" stroke="#059669" stroke-width="1.8" />
               <text x="816" y="118" text-anchor="middle" fill="#ECFDF5" font-family="JetBrains Mono" font-size="13" font-weight="700">NÚCLEO WHATSAPP · TRIAGEM IA</text>
-              <text x="816" y="144" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="11">Briefing → Agenda Qualificada</text>
+              <text x="816" y="144" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="11">Briefing → Fluxo com Agente</text>
             </svg>
           </div>
         </div>
@@ -324,13 +322,13 @@
               <span class="h-2 w-2 rounded-full bg-[#D97706] origin-pulse"></span>
               Briefing de Alto Padrão Captado
             </div>
-            <h3 class="font-editorial text-2xl text-white">Resumo do Briefing &amp; Agenda</h3>
+            <h3 class="font-editorial text-2xl text-white">Resumo do Briefing</h3>
             <dl id="resumo-briefing" class="space-y-2.5 font-mono-tech text-xs text-slate-300 border-t border-slate-800 pt-4">
               <div class="flex justify-between gap-2"><dt class="text-slate-400">Tipologia</dt><dd class="text-white">Residencial Condomínio</dd></div>
               <div class="flex justify-between gap-2"><dt class="text-slate-400">Metragem</dt><dd class="text-white">380 m²</dd></div>
               <div class="flex justify-between gap-2"><dt class="text-slate-400">Prazo</dt><dd class="text-white">60 dias</dd></div>
               <div class="flex justify-between gap-2"><dt class="text-slate-400">Faixa</dt><dd class="text-emerald-300">R$ 1,8M</dd></div>
-              <div class="flex justify-between gap-2"><dt class="text-slate-400">Agenda</dt><dd class="text-[#059669]">Qui · 10h00 (Qualificada)</dd></div>
+              <div class="flex justify-between gap-2"><dt class="text-slate-400">Próximo passo</dt><dd class="text-[#059669]">Combinar direto com o agente</dd></div>
             </dl>
           </aside>
         </div>
@@ -356,12 +354,12 @@
       </div>
     </section>
 
-    <!-- BLOCO 4: RETORNO À LUZ — CONVERSÃO, BRIEFING & AGENDA -->
-    <section id="briefing-agenda" class="band-light py-16 sm:py-28">
+    <!-- BLOCO 4: RETORNO À LUZ — CONVERSÃO & BRIEFING -->
+    <section id="briefing-acao" class="band-light py-16 sm:py-28">
       <div class="mx-auto max-w-6xl px-4 sm:px-5 space-y-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.22em] text-[#059669]">04 · Conversão, Briefing &amp; Agenda</p>
+            <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.22em] text-[#059669]">04 · Conversão &amp; Briefing</p>
             <h2 class="font-editorial text-3xl sm:text-5xl text-slate-950 mt-1">Selecione a frente e dispare com rastreio.</h2>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -377,13 +375,8 @@
               <span id="arch-badge" class="font-mono-tech text-xs font-semibold uppercase text-[#059669]">COMPRA · RESIDENCIAL ALTO PADRÃO</span>
               <span id="session-code" class="font-mono-tech text-xs text-slate-500">SYN-0000</span>
             </div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <input id="arq-nome" type="text" placeholder="Escritório / Arquiteto(a)" oninput="updateSummary()" class="rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900" />
-              <select id="arq-janela" onchange="updateSummary()" class="rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900">
-                <option value="Amanhã · 09h30">Amanhã · 09h30</option>
-                <option value="Quinta · 10h00" selected>Quinta · 10h00</option>
-                <option value="Sexta · 15h00">Sexta · 15h00</option>
-              </select>
+            <div>
+              <input id="arq-nome" type="text" placeholder="Escritório / Arquiteto(a)" oninput="updateSummary()" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900" />
             </div>
             <textarea id="arq-dossie" rows="3" readonly class="w-full rounded-lg border border-slate-200 bg-slate-50 p-3.5 font-mono-tech text-xs text-slate-800"></textarea>
 
@@ -400,7 +393,7 @@
             </div>
 
             <button type="button" onclick="sendWhatsApp()" class="w-full sm:w-auto rounded-lg bg-slate-950 px-6 py-3.5 font-mono-tech text-xs font-bold uppercase tracking-[0.16em] text-white">
-              Confirmar Briefing &amp; Abrir WhatsApp (69) 98108-7781 &rarr;
+              Enviar Briefing ao Agente · WhatsApp (69) 98108-7781 &rarr;
             </button>
           </div>
 
@@ -436,9 +429,9 @@
         equity: 'Infra por Equity'
       };
       const CENARIOS = [
-        { lead: '“Projeto residencial em condomínio fechado.”', area: '380 m²', prazo: '60 dias', faixa: 'R$ 1,8M', slot: 'Qui · 10h00 (Qualificada)' },
-        { lead: '“Reforma de interiores de cobertura + marcenaria.”', area: '240 m²', prazo: '30 dias', faixa: 'R$ 650k', slot: 'Sex · 14h30 (Qualificada)' },
-        { lead: '“Sede corporativa e fachada comercial.”', area: '620 m²', prazo: '90 dias', faixa: 'R$ 2,9M', slot: 'Ter · 11h00 (Qualificada)' }
+        { lead: '“Projeto residencial em condomínio fechado.”', area: '380 m²', prazo: '60 dias', faixa: 'R$ 1,8M', step: 'Combinar direto com o agente' },
+        { lead: '“Reforma de interiores de cobertura + marcenaria.”', area: '240 m²', prazo: '30 dias', faixa: 'R$ 650k', step: 'Triagem iniciada no WhatsApp' },
+        { lead: '“Sede corporativa e fachada comercial.”', area: '620 m²', prazo: '90 dias', faixa: 'R$ 2,9M', step: 'Escopo enviado ao agente' }
       ];
 
       let mode = 'comprar';
@@ -479,14 +472,14 @@
         document.getElementById('sim-indicator').textContent = `Caso ${simIdx + 1} de ${CENARIOS.length} · Troca automática no scroll`;
         document.getElementById('chat-simulacao').innerHTML = `
           <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 text-slate-200"><span class="font-mono-tech text-[11px] text-sky-400 block mb-1">LEAD · BUSCA LOCAL</span>${c.lead}</div>
-          <div class="rounded-xl bg-emerald-950/50 border border-emerald-700/40 p-3.5 text-emerald-100"><span class="font-mono-tech text-[11px] text-[#059669] block mb-1">AGENTE IA SYNAPTICA</span>Metragem ${c.area}, prazo ${c.prazo}, faixa ${c.faixa}. Confirmando horário na agenda.</div>
+          <div class="rounded-xl bg-emerald-950/50 border border-emerald-700/40 p-3.5 text-emerald-100"><span class="font-mono-tech text-[11px] text-[#059669] block mb-1">AGENTE IA SYNAPTICA</span>Metragem ${c.area}, prazo ${c.prazo}, faixa ${c.faixa}. Seguindo direto com o agente.</div>
         `;
         document.getElementById('resumo-briefing').innerHTML = `
           <div class="flex justify-between gap-2"><dt class="text-slate-400">Frente</dt><dd class="text-white">${ARCHS[arch]}</dd></div>
           <div class="flex justify-between gap-2"><dt class="text-slate-400">Metragem</dt><dd class="text-white">${c.area}</dd></div>
           <div class="flex justify-between gap-2"><dt class="text-slate-400">Prazo</dt><dd class="text-white">${c.prazo}</dd></div>
           <div class="flex justify-between gap-2"><dt class="text-slate-400">Faixa</dt><dd class="text-emerald-300">${c.faixa}</dd></div>
-          <div class="flex justify-between gap-2"><dt class="text-slate-400">Agenda</dt><dd class="text-[#059669]">${c.slot}</dd></div>
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">Próximo passo</dt><dd class="text-[#059669]">${c.step}</dd></div>
         `;
       }
 
@@ -528,7 +521,6 @@
       window.updateSummary = function () {
         const modeLabel = MODES[mode];
         const nome = document.getElementById('arq-nome')?.value.trim() || 'Escritório não informado';
-        const janela = document.getElementById('arq-janela')?.value || 'Quinta · 10h00';
         const origin = getOrigin();
 
         document.getElementById('session-code').textContent = sessionRef;
@@ -538,7 +530,7 @@
         document.getElementById('tel-origin').textContent = origin;
 
         document.getElementById('arq-dossie').value =
-          `SYNAPTICA ARQUITETURA · ${sessionRef} | ${modeLabel} | Frente: ${ARCHS[arch]} | Escritório: ${nome} | Agenda: ${janela} | Origem: ${origin}`;
+          `SYNAPTICA ARQUITETURA · ${sessionRef} | ${modeLabel} | Frente: ${ARCHS[arch]} | Escritório: ${nome} | Fluxo: Agente IA | Origem: ${origin}`;
       };
 
       window.sendWhatsApp = function () {
