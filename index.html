@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="google-site-verification" content="xhsSU5zTKd5OWUNaeJceHwuq9DgNn9M2KD2dTlWXsYc" />
   <title>SYNAPTICA // ARQUITETURA — Captação Omnichannel, Briefing IA &amp; Escala</title>
-  <meta name="description" content="Infraestrutura comercial da Synaptica para escritórios de arquitetura: contrast flow editorial, blueprint SVG, simulador de briefing no WhatsApp, GEO/AEO/AIO e rastreamento de origem." />
+  <meta name="description" content="Infraestrutura comercial da Synaptica para escritórios de arquitetura: contrast flow editorial, blueprint responsivo, simulador de briefing no WhatsApp, GEO/AEO/AIO e modelos Compra, Aluguel ou Equity." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="theme-color" content="#0F172A" />
   <link rel="canonical" href="https://spa-arquitetos.vercel.app/" />
@@ -73,12 +73,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    section[id], div[id] { scroll-margin-top: 84px; }
+    section[id], div[id] { scroll-margin-top: 86px; }
 
     .font-editorial { font-family: var(--font-display); font-weight: 300; letter-spacing: -0.02em; }
     .font-mono-tech { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
-    /* Contrast Flow por etapa */
     .band-hero { background: linear-gradient(180deg, #F8F9FA 0%, #EFECE6 100%); color: #0F172A; }
     .band-mineral { background: linear-gradient(180deg, #E5E7EB 0%, #1E293B 100%); color: #F8FAFC; }
     .band-obsidian { background: #0F172A; color: #F8FAFC; }
@@ -96,11 +95,22 @@
       box-shadow: 0 18px 40px -24px rgba(15, 23, 42, 0.45);
     }
 
+    @keyframes beamFlow {
+      to { stroke-dashoffset: -120; }
+    }
+    .data-beam { stroke-dasharray: 10 10; animation: beamFlow 3.2s linear infinite; }
+
     @keyframes pulseOrigin {
       0%, 100% { opacity: 0.45; transform: scale(0.95); }
       50% { opacity: 1; transform: scale(1.15); }
     }
     .origin-pulse { animation: pulseOrigin 2.4s var(--ease-arch) infinite; }
+
+    @keyframes btnPulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.6); }
+      50% { box-shadow: 0 0 0 10px rgba(5, 150, 105, 0); }
+    }
+    .btn-pulse-soft { animation: btnPulseSoft 2.1s var(--ease-arch) infinite; }
 
     .arch-card-btn[aria-selected="true"] {
       border-color: #059669;
@@ -111,9 +121,14 @@
       box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.45);
     }
 
+    .acao-highlight {
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.65);
+      transition: box-shadow 0.4s var(--ease-arch);
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .origin-pulse, .bento-card { animation: none !important; transition: none !important; }
+      .data-beam, .origin-pulse, .bento-card, .btn-pulse-soft { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -121,7 +136,7 @@
 <body>
   <!-- Header -->
   <header id="site-header" class="sticky top-0 z-40 border-b border-slate-300/70 bg-[#F8F9FA]/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3.5">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5">
       <a href="#topo" data-scroll-target="topo" class="flex items-center gap-3 no-underline text-slate-900">
         <span class="h-2 w-2 rounded-full bg-[#059669]"></span>
         <span class="text-sm font-bold tracking-[0.24em] uppercase">SYNAPTICA</span>
@@ -137,20 +152,21 @@
         <a href="#briefing-agenda" data-scroll-target="briefing-agenda" class="hover:text-slate-950">Agenda</a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button type="button" data-hdr-mode="comprar" aria-pressed="true" onclick="setMode('comprar', true)" class="hdr-mode-btn rounded-md bg-[#059669] px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-white">Comprar</button>
-        <button type="button" data-hdr-mode="alugar" aria-pressed="false" onclick="setMode('alugar', true)" class="hdr-mode-btn rounded-md border border-slate-400 bg-white px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-slate-800">Alugar</button>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-hdr-mode="comprar" aria-pressed="true" onclick="setMode('comprar', true)" class="hdr-mode-btn rounded-md bg-[#059669] px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-white">Comprar</button>
+        <button type="button" data-hdr-mode="alugar" aria-pressed="false" onclick="setMode('alugar', true)" class="hdr-mode-btn rounded-md border border-slate-400 bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-800">Alugar</button>
+        <button type="button" data-hdr-mode="equity" aria-pressed="false" onclick="setMode('equity', true)" class="hdr-mode-btn rounded-md border border-[#D97706]/70 bg-amber-50 px-3 py-2 text-[11px] font-semibold uppercase tracking-wider text-amber-900">Equity</button>
       </div>
     </div>
   </header>
 
   <main id="topo">
     <!-- BLOCO 1: HERO & POSICIONAMENTO -->
-    <section class="band-hero border-b border-slate-300/70 py-20 sm:py-28">
-      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 lg:grid-cols-12 lg:items-center">
+    <section class="band-hero border-b border-slate-300/70 py-16 sm:py-28">
+      <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-5 lg:grid-cols-12 lg:items-center">
         <div class="lg:col-span-7 space-y-6">
           <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.22em] text-[#059669]">
-            GALERIA DE PROJETOS · INFRAESTRUTURA EDITORIAL
+            GALERIA DE PROJETOS · COMPRA, ALUGUEL OU EQUITY
           </p>
           <h1 class="font-editorial text-4xl sm:text-6xl leading-[1.06] text-slate-950">
             Arquitetura de captação com a precisão de uma planta baixa.
@@ -166,10 +182,12 @@
             <button type="button" onclick="setMode('alugar', true)" class="rounded-md border border-slate-900/25 bg-white/80 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-slate-900">
               Alugar Infraestrutura
             </button>
+            <button type="button" onclick="setMode('equity', true)" class="rounded-md border border-[#D97706] bg-amber-50 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.15em] text-amber-900">
+              Infra por Equity
+            </button>
           </div>
         </div>
 
-        <!-- D. Números e Métricas de Precisão -->
         <div class="lg:col-span-5 grid grid-cols-1 gap-4">
           <div class="cad-line rounded-xl bg-white/85 p-5">
             <div class="font-mono-tech text-xs uppercase tracking-wider text-slate-500">TEMPO DE RESPOSTA</div>
@@ -193,9 +211,9 @@
     </section>
 
     <!-- BLOCO 2: O PROBLEMA & BLUEPRINT OMNICHANNEL -->
-    <section id="blueprint" class="band-mineral py-20 sm:py-28">
-      <div class="mx-auto max-w-6xl px-5 space-y-10">
-        <div class="max-w-3xl space-y-3">
+    <section id="blueprint" class="band-mineral pt-16 pb-10 sm:py-28">
+      <div class="mx-auto max-w-6xl px-2.5 sm:px-5 space-y-8 sm:space-y-10">
+        <div class="max-w-3xl space-y-3 px-1.5 sm:px-0">
           <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.22em] text-sky-300">
             02 · BLUEPRINT DE CAPTAÇÃO OMNICHANNEL
           </p>
@@ -203,55 +221,86 @@
             Do traço local em Porto Velho ao núcleo do WhatsApp.
           </h2>
           <p class="text-sm sm:text-base text-slate-200/90">
-            Linhas CAD desenhadas no scroll conectam entradas orgânicas e pagas sem perder o rastro da especialidade.
+            Linhas CAD conectam entradas orgânicas e pagas sem perder o rastro da especialidade.
           </p>
         </div>
 
-        <div class="cad-line-dark rounded-2xl bg-slate-950/75 p-5 sm:p-8">
-          <svg id="blueprint-svg" viewBox="0 0 920 300" class="h-auto w-full" fill="none" aria-label="Blueprint Omnichannel de Arquitetura">
-            <g stroke="#64748B" stroke-width="1.2" opacity="0.45">
-              <path d="M40 55 H260 V150 H520" />
-              <path d="M40 150 H520" />
-              <path d="M40 245 H260 V150" />
-              <path d="M520 150 H730" />
-            </g>
-            <g id="blueprint-active" stroke="#3B82F6" stroke-width="2" stroke-linecap="round">
-              <path d="M40 55 H260 V150 H520" />
-              <path d="M40 150 H520" />
-              <path d="M40 245 H260 V150" />
-              <path d="M520 150 H730" />
-            </g>
+        <div class="cad-line-dark rounded-2xl bg-slate-950/80 p-3 sm:p-8">
+          <!-- MOBILE: Fluxo vertical expandido e legível -->
+          <div class="md:hidden space-y-2.5">
+            <div class="grid grid-cols-1 gap-2">
+              <div class="rounded-xl border border-[#3B82F6]/70 bg-[#0F172A] px-4 py-3">
+                <div class="font-mono-tech text-xs font-semibold text-white">GMN Porto Velho + Meta Suite</div>
+                <div class="font-mono-tech text-[11px] text-sky-300 mt-0.5">Buscas Locais &amp; AI Overviews</div>
+              </div>
+              <div class="rounded-xl border border-slate-600 bg-[#0F172A] px-4 py-3">
+                <div class="font-mono-tech text-xs font-semibold text-white">Site Matriz Arquitetura</div>
+                <div class="font-mono-tech text-[11px] text-slate-300 mt-0.5">Portfólio &amp; Rastreio 100%</div>
+              </div>
+              <div class="rounded-xl border border-[#059669]/70 bg-[#0F172A] px-4 py-3">
+                <div class="font-mono-tech text-xs font-semibold text-emerald-50">Subnichos: Interiores · Alto Padrão</div>
+                <div class="font-mono-tech text-[11px] text-emerald-300 mt-0.5">Residencial · Corporativo</div>
+              </div>
+            </div>
 
-            <rect x="20" y="30" width="220" height="50" rx="8" fill="#0F172A" stroke="#3B82F6" stroke-opacity="0.65" />
-            <text x="130" y="60" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11">GMN Porto Velho + Meta Suite</text>
+            <svg viewBox="0 0 360 36" class="h-8 w-full" fill="none" aria-hidden="true">
+              <path class="data-beam" d="M70 0 L180 34" stroke="#3B82F6" stroke-width="2.2" />
+              <path class="data-beam" d="M180 0 L180 34" stroke="#93C5FD" stroke-width="2.2" />
+              <path class="data-beam" d="M290 0 L180 34" stroke="#059669" stroke-width="2.2" />
+            </svg>
 
-            <rect x="20" y="125" width="220" height="50" rx="8" fill="#0F172A" stroke="#94A3B8" stroke-opacity="0.6" />
-            <text x="130" y="155" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="11">Site Matriz Arquitetura</text>
+            <div class="rounded-xl border border-[#059669] bg-[#064E3B] px-4 py-3.5 text-center">
+              <div class="font-mono-tech text-xs font-bold tracking-wider text-emerald-50">NÚCLEO WHATSAPP · TRIAGEM IA</div>
+              <div class="font-mono-tech text-[11px] text-emerald-200 mt-0.5">Briefing Estruturado → Agenda Qualificada</div>
+            </div>
+          </div>
 
-            <rect x="20" y="220" width="220" height="50" rx="8" fill="#0F172A" stroke="#059669" stroke-opacity="0.65" />
-            <text x="130" y="250" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="11">Subnichos: Interiores · Alto Padrão</text>
+          <!-- DESKTOP: SVG horizontal expandido -->
+          <div class="hidden md:block">
+            <svg id="blueprint-svg" viewBox="0 0 960 250" class="h-auto w-full" fill="none" aria-label="Blueprint Omnichannel de Arquitetura">
+              <path class="data-beam" d="M250 46 C395 46, 405 125, 540 125" stroke="#3B82F6" stroke-width="2.4" />
+              <path class="data-beam" d="M250 125 L540 125" stroke="#93C5FD" stroke-width="2.4" />
+              <path class="data-beam" d="M250 204 C395 204, 405 125, 540 125" stroke="#059669" stroke-width="2.4" />
+              <path class="data-beam" d="M540 125 L685 125" stroke="#059669" stroke-width="2.8" />
 
-            <rect x="520" y="110" width="380" height="80" rx="12" fill="#064E3B" stroke="#059669" />
-            <text x="710" y="146" text-anchor="middle" fill="#ECFDF5" font-family="JetBrains Mono" font-size="13" font-weight="600">NÚCLEO WHATSAPP · TRIAGEM IA</text>
-            <text x="710" y="169" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="11">Briefing Estruturado → Agenda Qualificada</text>
-          </svg>
+              <rect x="12" y="14" width="238" height="64" rx="10" fill="#0F172A" stroke="#3B82F6" stroke-width="1.5" />
+              <text x="131" y="42" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="12" font-weight="600">GMN Porto Velho + Meta Suite</text>
+              <text x="131" y="63" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono" font-size="11">Buscas Locais &amp; AI Overviews</text>
+
+              <rect x="12" y="93" width="238" height="64" rx="10" fill="#0F172A" stroke="#94A3B8" stroke-width="1.5" />
+              <text x="131" y="121" text-anchor="middle" fill="#E2E8F0" font-family="JetBrains Mono" font-size="12" font-weight="600">Site Matriz Arquitetura</text>
+              <text x="131" y="142" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono" font-size="11">Portfólio &amp; Rastreio 100%</text>
+
+              <rect x="12" y="172" width="238" height="64" rx="10" fill="#0F172A" stroke="#059669" stroke-width="1.5" />
+              <text x="131" y="200" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="12" font-weight="600">Subnichos: Interiores · Alto Padrão</text>
+              <text x="131" y="221" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono" font-size="11">Residencial · Corporativo</text>
+
+              <rect x="685" y="76" width="263" height="98" rx="14" fill="#064E3B" stroke="#059669" stroke-width="1.8" />
+              <text x="816" y="118" text-anchor="middle" fill="#ECFDF5" font-family="JetBrains Mono" font-size="13" font-weight="700">NÚCLEO WHATSAPP · TRIAGEM IA</text>
+              <text x="816" y="144" text-anchor="middle" fill="#A7F3D0" font-family="JetBrains Mono" font-size="11">Briefing → Agenda Qualificada</text>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- BLOCO 3: MOTOR DE IA, SIMULADOR & BENTO GRID -->
-    <section id="simulador-briefing" class="band-obsidian border-b border-slate-800 py-20 sm:py-28">
-      <div class="mx-auto max-w-6xl px-5 space-y-16">
+    <section id="simulador-briefing" class="band-obsidian border-b border-slate-800 py-16 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-5 space-y-14 sm:space-y-16">
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-          <div class="lg:col-span-7 cad-line-dark rounded-2xl bg-slate-900/70 p-6 sm:p-8 space-y-5">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div class="lg:col-span-7 cad-line-dark rounded-2xl bg-slate-900/70 p-5 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
               <div>
                 <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-[#3B82F6]">03 · Simulador de Briefing</p>
                 <h2 class="font-editorial text-2xl sm:text-3xl text-white mt-1">Triagem elegante no WhatsApp.</h2>
               </div>
-              <button type="button" onclick="rodarSimulacaoBriefing()" class="rounded-md bg-[#059669] px-4 py-2.5 font-mono-tech text-xs font-semibold uppercase tracking-wider text-white">
-                Simular conversa
+              <button type="button" onclick="rodarSimulacaoBriefing(true)" class="btn-pulse-soft rounded-md bg-[#059669] px-4 py-2.5 font-mono-tech text-xs font-semibold text-white text-center">
+                Clique aqui e simule o próximo caso &rarr;
               </button>
+            </div>
+            <div class="flex items-center justify-between font-mono-tech text-[10px] uppercase text-slate-400">
+              <span id="sim-indicator">Caso 1 de 3 · Troca automática no scroll</span>
+              <span class="text-[#059669]">Briefing sincronizado</span>
             </div>
 
             <div id="chat-simulacao" class="space-y-3 text-sm">
@@ -270,7 +319,7 @@
             </div>
           </div>
 
-          <aside class="lg:col-span-5 cad-line-dark rounded-2xl bg-slate-900/90 p-6 sm:p-7 space-y-4">
+          <aside class="lg:col-span-5 cad-line-dark rounded-2xl bg-slate-900/90 p-5 sm:p-7 space-y-4">
             <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-950/40 px-3 py-1 font-mono-tech text-[11px] text-amber-300">
               <span class="h-2 w-2 rounded-full bg-[#D97706] origin-pulse"></span>
               Briefing de Alto Padrão Captado
@@ -308,8 +357,8 @@
     </section>
 
     <!-- BLOCO 4: RETORNO À LUZ — CONVERSÃO, BRIEFING & AGENDA -->
-    <section id="briefing-agenda" class="band-light py-20 sm:py-28">
-      <div class="mx-auto max-w-6xl px-5 space-y-8">
+    <section id="briefing-agenda" class="band-light py-16 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-5 space-y-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p class="font-mono-tech text-xs font-semibold uppercase tracking-[0.22em] text-[#059669]">04 · Conversão, Briefing &amp; Agenda</p>
@@ -322,7 +371,7 @@
           </div>
         </div>
 
-        <div class="cad-line rounded-2xl bg-white p-6 sm:p-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
+        <div id="acao-arq" class="cad-line rounded-2xl bg-white p-6 sm:p-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
           <div class="lg:col-span-7 space-y-4">
             <div class="flex items-center justify-between">
               <span id="arch-badge" class="font-mono-tech text-xs font-semibold uppercase text-[#059669]">COMPRA · RESIDENCIAL ALTO PADRÃO</span>
@@ -337,8 +386,21 @@
               </select>
             </div>
             <textarea id="arq-dossie" rows="3" readonly class="w-full rounded-lg border border-slate-200 bg-slate-50 p-3.5 font-mono-tech text-xs text-slate-800"></textarea>
-            <button type="button" onclick="sendWhatsApp()" class="rounded-lg bg-[#059669] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white">
-              Confirmar Briefing &amp; Abrir WhatsApp (69) 98108-7781
+
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="setMode('comprar', true)" class="rounded-lg bg-[#059669] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white">
+                Comprar Infra
+              </button>
+              <button type="button" onclick="setMode('alugar', true)" class="rounded-lg border border-[#3B82F6] bg-[#3B82F6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white">
+                Alugar Infra
+              </button>
+              <button type="button" onclick="setMode('equity', true)" class="rounded-lg border border-[#D97706] bg-amber-50 px-4 py-3 text-xs font-bold uppercase tracking-wider text-amber-900">
+                Infra por Equity
+              </button>
+            </div>
+
+            <button type="button" onclick="sendWhatsApp()" class="w-full sm:w-auto rounded-lg bg-slate-950 px-6 py-3.5 font-mono-tech text-xs font-bold uppercase tracking-[0.16em] text-white">
+              Confirmar Briefing &amp; Abrir WhatsApp (69) 98108-7781 &rarr;
             </button>
           </div>
 
@@ -368,6 +430,11 @@
         interiores: 'Interiores',
         comercial: 'Comercial & Corporativo'
       };
+      const MODES = {
+        comprar: 'Comprar Infraestrutura',
+        alugar: 'Alugar Infraestrutura',
+        equity: 'Infra por Equity'
+      };
       const CENARIOS = [
         { lead: '“Projeto residencial em condomínio fechado.”', area: '380 m²', prazo: '60 dias', faixa: 'R$ 1,8M', slot: 'Qui · 10h00 (Qualificada)' },
         { lead: '“Reforma de interiores de cobertura + marcenaria.”', area: '240 m²', prazo: '30 dias', faixa: 'R$ 650k', slot: 'Sex · 14h30 (Qualificada)' },
@@ -377,16 +444,27 @@
       let mode = 'comprar';
       let arch = 'residencial';
       let simIdx = 0;
+      let userLockedSim = false;
       const sessionRef = 'SYN-' + Math.floor(1000 + Math.random() * 9000);
 
       function scrollToSection(id) {
         const el = document.getElementById(id);
         if (!el) return;
         const header = document.getElementById('site-header');
-        const offset = (header ? header.getBoundingClientRect().height : 72) + 14;
+        const offset = (header ? header.getBoundingClientRect().height : 72) + 18;
         const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
-        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        window.scrollTo({ top, behavior: reduced ? 'auto' : 'smooth' });
+
+        const htmlEl = document.documentElement;
+        const prevBehavior = htmlEl.style.scrollBehavior;
+        htmlEl.style.scrollBehavior = 'auto';
+
+        requestAnimationFrame(() => {
+          window.scrollTo({ top, behavior: 'smooth' });
+          requestAnimationFrame(() => {
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            htmlEl.style.scrollBehavior = prevBehavior;
+          });
+        });
       }
 
       function getOrigin() {
@@ -396,14 +474,39 @@
         return found.length ? found.join(' · ') : 'direto';
       }
 
+      function renderSim() {
+        const c = CENARIOS[simIdx];
+        document.getElementById('sim-indicator').textContent = `Caso ${simIdx + 1} de ${CENARIOS.length} · Troca automática no scroll`;
+        document.getElementById('chat-simulacao').innerHTML = `
+          <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 text-slate-200"><span class="font-mono-tech text-[11px] text-sky-400 block mb-1">LEAD · BUSCA LOCAL</span>${c.lead}</div>
+          <div class="rounded-xl bg-emerald-950/50 border border-emerald-700/40 p-3.5 text-emerald-100"><span class="font-mono-tech text-[11px] text-[#059669] block mb-1">AGENTE IA SYNAPTICA</span>Metragem ${c.area}, prazo ${c.prazo}, faixa ${c.faixa}. Confirmando horário na agenda.</div>
+        `;
+        document.getElementById('resumo-briefing').innerHTML = `
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">Frente</dt><dd class="text-white">${ARCHS[arch]}</dd></div>
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">Metragem</dt><dd class="text-white">${c.area}</dd></div>
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">Prazo</dt><dd class="text-white">${c.prazo}</dd></div>
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">Faixa</dt><dd class="text-emerald-300">${c.faixa}</dd></div>
+          <div class="flex justify-between gap-2"><dt class="text-slate-400">Agenda</dt><dd class="text-[#059669]">${c.slot}</dd></div>
+        `;
+      }
+
       window.setMode = function (nextMode, shouldScroll) {
-        mode = nextMode === 'alugar' ? 'alugar' : 'comprar';
+        mode = MODES[nextMode] ? nextMode : 'comprar';
         document.querySelectorAll('[data-hdr-mode]').forEach((btn) => {
           btn.setAttribute('aria-pressed', String(btn.dataset.hdrMode === mode));
         });
         updateSummary();
         if (shouldScroll) {
-          scrollToSection('briefing-agenda');
+          scrollToSection('acao-arq');
+          const box = document.getElementById('acao-arq');
+          if (box) {
+            box.classList.add('acao-highlight');
+            setTimeout(() => box.classList.remove('acao-highlight'), 1400);
+          }
+          setTimeout(() => {
+            const input = document.getElementById('arq-nome');
+            if (input) input.focus({ preventScroll: true });
+          }, 320);
         }
       };
 
@@ -416,24 +519,14 @@
         updateSummary();
       };
 
-      window.rodarSimulacaoBriefing = function () {
+      window.rodarSimulacaoBriefing = function (manual) {
+        if (manual) userLockedSim = true;
         simIdx = (simIdx + 1) % CENARIOS.length;
-        const c = CENARIOS[simIdx];
-        document.getElementById('chat-simulacao').innerHTML = `
-          <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3.5 text-slate-200"><span class="font-mono-tech text-[11px] text-sky-400 block mb-1">LEAD · BUSCA LOCAL</span>${c.lead}</div>
-          <div class="rounded-xl bg-emerald-950/50 border border-emerald-700/40 p-3.5 text-emerald-100"><span class="font-mono-tech text-[11px] text-[#059669] block mb-1">AGENTE IA SYNAPTICA</span>Metragem ${c.area}, prazo ${c.prazo}, faixa ${c.faixa}. Confirmando horário na agenda.</div>
-        `;
-        document.getElementById('resumo-briefing').innerHTML = `
-          <div class="flex justify-between gap-2"><dt class="text-slate-400">Frente</dt><dd class="text-white">${ARCHS[arch]}</dd></div>
-          <div class="flex justify-between gap-2"><dt class="text-slate-400">Metragem</dt><dd class="text-white">${c.area}</dd></div>
-          <div class="flex justify-between gap-2"><dt class="text-slate-400">Prazo</dt><dd class="text-white">${c.prazo}</dd></div>
-          <div class="flex justify-between gap-2"><dt class="text-slate-400">Faixa</dt><dd class="text-emerald-300">${c.faixa}</dd></div>
-          <div class="flex justify-between gap-2"><dt class="text-slate-400">Agenda</dt><dd class="text-[#059669]">${c.slot}</dd></div>
-        `;
+        renderSim();
       };
 
       window.updateSummary = function () {
-        const modeLabel = mode === 'alugar' ? 'Alugar Infraestrutura' : 'Comprar Infraestrutura';
+        const modeLabel = MODES[mode];
         const nome = document.getElementById('arq-nome')?.value.trim() || 'Escritório não informado';
         const janela = document.getElementById('arq-janela')?.value || 'Quinta · 10h00';
         const origin = getOrigin();
@@ -464,10 +557,21 @@
       });
 
       window.addEventListener('scroll', () => {
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-        const activeGroup = document.getElementById('blueprint-active');
-        if (activeGroup) activeGroup.style.opacity = String(0.25 + ratio * 0.75);
+        if (!userLockedSim) {
+          const sim = document.getElementById('simulador-briefing');
+          if (sim) {
+            const rect = sim.getBoundingClientRect();
+            const vh = window.innerHeight;
+            if (rect.top < vh * 0.85 && rect.bottom > vh * 0.15) {
+              const progress = (vh * 0.85 - rect.top) / (rect.height + vh * 0.7);
+              const targetIdx = progress >= 0.66 ? 2 : progress >= 0.33 ? 1 : 0;
+              if (targetIdx !== simIdx) {
+                simIdx = targetIdx;
+                renderSim();
+              }
+            }
+          }
+        }
       }, { passive: true });
 
       updateSummary();
