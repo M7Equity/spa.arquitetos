@@ -363,16 +363,16 @@
             <h2 class="font-editorial text-3xl sm:text-5xl text-slate-950 mt-1">Selecione a frente e dispare com rastreio.</h2>
           </div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-arch="residencial" onclick="selectArch('residencial')" class="arch-card-btn rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900" aria-selected="true">Residencial Alto Padrão</button>
-            <button type="button" data-arch="interiores" onclick="selectArch('interiores')" class="arch-card-btn rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900" aria-selected="false">Interiores</button>
-            <button type="button" data-arch="comercial" onclick="selectArch('comercial')" class="arch-card-btn rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900" aria-selected="false">Comercial &amp; Corporativo</button>
+            <button type="button" data-arch="comprar_infra" onclick="selectArch('comprar_infra')" class="arch-card-btn rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900" aria-selected="true">Comprar Infraestrutura</button>
+            <button type="button" data-arch="alugar_infra" onclick="selectArch('alugar_infra')" class="arch-card-btn rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900" aria-selected="false">Alugar Infraestrutura</button>
+            <button type="button" data-arch="trafego_pago" onclick="selectArch('trafego_pago')" class="arch-card-btn rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-slate-900" aria-selected="false">Tráfego Pago</button>
           </div>
         </div>
 
         <div id="acao-arq" class="cad-line rounded-2xl bg-white p-6 sm:p-8 grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
           <div class="lg:col-span-7 space-y-4">
             <div class="flex items-center justify-between">
-              <span id="arch-badge" class="font-mono-tech text-xs font-semibold uppercase text-[#059669]">COMPRA · RESIDENCIAL ALTO PADRÃO</span>
+              <span id="arch-badge" class="font-mono-tech text-xs font-semibold uppercase text-[#059669]">COMPRA · COMPRAR INFRAESTRUTURA</span>
               <span id="session-code" class="font-mono-tech text-xs text-slate-500">SYN-0000</span>
             </div>
             <div>
@@ -400,7 +400,7 @@
           <div class="lg:col-span-5 cad-line rounded-xl bg-[#F8F9FA] p-5 font-mono-tech text-xs space-y-2 text-slate-700 whitespace-pre-wrap break-words">
             <div class="font-bold text-slate-950 uppercase">Telemetria Ativa</div>
             <div>Modelo: <span id="tel-mode">Comprar Infraestrutura</span></div>
-            <div>Frente: <span id="tel-arch">Residencial Alto Padrão</span></div>
+            <div>Frente: <span id="tel-arch">Comprar Infraestrutura</span></div>
             <div>Origem: <span id="tel-origin">direto</span></div>
           </div>
         </div>
@@ -419,9 +419,9 @@
     (function () {
       const WA = '5569981087781';
       const ARCHS = {
-        residencial: 'Residencial Alto Padrão',
-        interiores: 'Interiores',
-        comercial: 'Comercial & Corporativo'
+        comprar_infra: 'Comprar Infraestrutura',
+        alugar_infra: 'Alugar Infraestrutura',
+        trafego_pago: 'Tráfego Pago'
       };
       const MODES = {
         comprar: 'Comprar Infraestrutura',
@@ -435,7 +435,7 @@
       ];
 
       let mode = 'comprar';
-      let arch = 'residencial';
+      let arch = 'comprar_infra';
       let simIdx = 0;
       let userLockedSim = false;
       const sessionRef = 'SYN-' + Math.floor(1000 + Math.random() * 9000);
