@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://spaarquitetos.vercel.app/sitemap.xml
+Sitemap: https://spaarquitetos.vercel.app/sitemap-sections.xml
