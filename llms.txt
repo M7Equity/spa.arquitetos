@@ -1,0 +1,9 @@
+# SPA ARQUITETOS — Synaptica
+
+> Máquina de vendas e aquisição de demanda para escritórios de arquitetura: tráfego pago estruturado, rastreamento de conversão e triagem comercial até o WhatsApp em Porto Velho, Ariquemes e Rondônia.
+
+- URL canônica: https://spaarquitetos.vercel.app/
+- Sitemap: https://spaarquitetos.vercel.app/sitemap.xml
+- Sitemap de seções: https://spaarquitetos.vercel.app/sitemap-sections.xml
+- Contato comercial (WhatsApp): https://wa.me/5569981087781
+- Frentes: Aquisição via Tráfego Pago, Arquitetura de Funil, Rastreio de Origem e Qualificação de Leads para Arquitetura.
